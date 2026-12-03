@@ -110,6 +110,8 @@ See [development and verification](readme/development-and-verification.md) for p
 
 ## Documentation
 
+- [Developer procedure PDF](readme/procedures/Lending_Analytics_Developer_Procedure.pdf) - 60 pages in the WCSpedia export format, with linked contents and bookmarks.
+- [Editable procedure](readme/procedures/Lending_Analytics_Developer_Procedure.md)
 - [Developer handover and page guides](readme/README.md)
 - [Architecture and libraries](readme/architecture.md)
 - [Functions, callbacks and lifecycle](readme/functions-and-lifecycle.md)

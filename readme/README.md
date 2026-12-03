@@ -4,6 +4,8 @@ This is the developer guide for the **Confluence Data Center** application in th
 
 ## Read these first
 
+For a complete procedural handover, use the [60-page developer procedure PDF](procedures/Lending_Analytics_Developer_Procedure.pdf) or its [editable Markdown](procedures/Lending_Analytics_Developer_Procedure.md). The PDF follows the WCSpedia export layout and includes linked contents and hierarchical bookmarks.
+
 1. [Architecture and libraries](architecture.md): runtime, bundled dependencies, directory ownership and deployment model.
 2. [Functions, callbacks and lifecycle](functions-and-lifecycle.md): shared JavaScript modules, mounting, rendering, events, drills and cleanup.
 3. [Excel data contract](excel-data-contract.md): exact attachment names, worksheet mappings, header conversion, dates, validation, blanks and comparisons.
