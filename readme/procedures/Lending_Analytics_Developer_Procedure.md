@@ -57,17 +57,17 @@ Landing uses a smaller bundle and does not load financial workbooks. Dashboard p
 
 ## Libraries and platform dependencies
 
-| Dependency                                 | Version in this workspace                                | Purpose                                                                   | Where used                                                                                                                                                                       |
-| ------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Highcharts                                 | 12.4.0                                                   | Bars, columns, pies, scatter-based bubbles, spline/areaspline charts      | [highcharts.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/highcharts.js)                                      |
-| Highcharts accessibility module            | Bundled companion to Highcharts                          | Accessible chart descriptions and keyboard support                        | [highcharts-accessibility.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/highcharts-accessibility.js)          |
-| SheetJS                                    | 0.20.3                                                   | XLSX/XLSB workbook decoding                                               | [xlsx.full.min.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/xlsx.full.min.js), called by `CreditExcel.parse` |
-| Browser DOM, Fetch, URL, Map, Set, WeakMap | Browser APIs                                             | Transport, state, indexing and rendering                                  | Shared runtime                                                                                                                                                                   |
-| ResizeObserver / MutationObserver          | Browser APIs                                             | Chart/layout reflow, native sidebar and UI adaptation                     | Workspace, UI and sidebar helpers                                                                                                                                                |
-| Python                                     | Build requires Python 3; project handoff specifies 3.10+ | Generate macros/bundles/contracts, packaging and regression orchestration | Local `tools/`                                                                                                                                                                   |
-| Node.js                                    | Package requires >=22                                    | JavaScript tests and formatting                                           | Local development only                                                                                                                                                           |
-| jsdom                                      | 26.1.0                                                   | DOM-based regression tests                                                | Local devDependency                                                                                                                                                              |
-| Prettier                                   | 3.6.2                                                    | Format generated application JavaScript                                   | Local devDependency                                                                                                                                                              |
+| Dependency                                 | Version in this workspace                                | Purpose                                                                   | Where used                                                                            |
+| ------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Highcharts                                 | 12.4.0                                                   | Bars, columns, pies, scatter-based bubbles, spline/areaspline charts      | [highcharts.js](../../attachments/highcharts.js)                                      |
+| Highcharts accessibility module            | Bundled companion to Highcharts                          | Accessible chart descriptions and keyboard support                        | [highcharts-accessibility.js](../../attachments/highcharts-accessibility.js)          |
+| SheetJS                                    | 0.20.3                                                   | XLSX/XLSB workbook decoding                                               | [xlsx.full.min.js](../../attachments/xlsx.full.min.js), called by `CreditExcel.parse` |
+| Browser DOM, Fetch, URL, Map, Set, WeakMap | Browser APIs                                             | Transport, state, indexing and rendering                                  | Shared runtime                                                                        |
+| ResizeObserver / MutationObserver          | Browser APIs                                             | Chart/layout reflow, native sidebar and UI adaptation                     | Workspace, UI and sidebar helpers                                                     |
+| Python                                     | Build requires Python 3; project handoff specifies 3.10+ | Generate macros/bundles/contracts, packaging and regression orchestration | Local `tools/`                                                                        |
+| Node.js                                    | Package requires >=22                                    | JavaScript tests and formatting                                           | Local development only                                                                |
+| jsdom                                      | 26.1.0                                                   | DOM-based regression tests                                                | Local devDependency                                                                   |
+| Prettier                                   | 3.6.2                                                    | Format generated application JavaScript                                   | Local devDependency                                                                   |
 
 Vendor JavaScript is uploaded as a local Confluence attachment; the published macros do not depend on a public CDN. Icons, custom dropdowns, overlays and tables are application helpers, not separate UI libraries.
 
@@ -116,11 +116,11 @@ Landing instead combines `credit-native-sidebar.js` and `credit-landing.js`. The
 
 ## Host integration
 
-The configured space is `wcs`; landing page ID is `3782729579`; attachment host ID is `3845862527`. Page IDs are centralized in [credit-pages.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-pages.js). `CREDIT_CONFIG` supplies the selected page, asset base URL, context path and sample/live settings. See [deployment](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/deployment-and-weekly-refresh.md) for a concrete configuration.
+The configured space is `wcs`; landing page ID is `3782729579`; attachment host ID is `3845862527`. Page IDs are centralized in [credit-pages.js](../../attachments/credit-pages.js). `CREDIT_CONFIG` supplies the selected page, asset base URL, context path and sample/live settings. See [deployment](../../readme/deployment-and-weekly-refresh.md) for a concrete configuration.
 
-The optional [Space Navigation macro](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/Space_Navigation.html) decorates existing native sidebar links. Confluence retains its tree, handlers, permissions and collapse state. The adapter scopes itself to the configured space and reader pages. It is not a replacement navigation application.
+The optional [Space Navigation macro](../../pages/Space_Navigation.html) decorates existing native sidebar links. Confluence retains its tree, handlers, permissions and collapse state. The adapter scopes itself to the configured space and reader pages. It is not a replacement navigation application.
 
-The optional [file-drop guard](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/Space_File_Drop_Guard.html) prevents accidental drops; it does not upload data. Financial records are not persisted to localStorage or IndexedDB. Buffers, decoded workbooks, aggregates and table state are reused in memory during the page lifetime.
+The optional [file-drop guard](../../pages/Space_File_Drop_Guard.html) prevents accidental drops; it does not upload data. Financial records are not persisted to localStorage or IndexedDB. Buffers, decoded workbooks, aggregates and table state are reused in memory during the page lifetime.
 
 ## Typography and styles
 
@@ -308,7 +308,7 @@ Headers use readable underscore names, such as `Report_Date`, `Relationship_ID` 
 | CCM                          | `Client_Name`      | `relationship_name` |
 | Activity                     | `Maker_Date`       | `event_date`        |
 
-Use the [field dictionaries](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/README.md#workbook-field-dictionaries) for the complete ordered mapping. The parser maps by header, but retain the supplied column order for consistent upstream exports and review. Supported aliases are explicitly listed; do not invent alternatives. `source_header` in the schema records lineage and does not automatically make every historical name an accepted alias.
+Use the [field dictionaries](../../readme/README.md#workbook-field-dictionaries) for the complete ordered mapping. The parser maps by header, but retain the supplied column order for consistent upstream exports and review. Supported aliases are explicitly listed; do not invent alternatives. `source_header` in the schema records lineage and does not automatically make every historical name an accepted alias.
 
 Facility retains the LPTM-oriented source order. Covenants and Activity come from their own Covenant reporting feeds, not LPTM. Insurance and Appraisals each have their own contract. Historical `pal_*` internal names remain implementation details; new spreadsheet headers use business names.
 
@@ -324,7 +324,7 @@ Facility retains the LPTM-oriented source order. Covenants and Activity come fro
 - Each attachment must be **smaller than 10,000,000 bytes**. Reader bounds are 200,000 data rows and 256 columns per sheet. XLSB compression does not remove decoded-memory or parsing limits.
 - Full field/type validation happens when a source sheet is parsed; combined datasets retain key/category checks. Allowing blanks does not disable structural validation or checks on populated duplicate/inconsistent identifiers.
 
-Missing or generic numbered display names are shown as a dash/empty. The dashboard does not invent "Banker 01" or "Relationship 1" for real missing data. Exact IDs remain separate from labels and should be used for joins. Some older aggregation paths have legacy display-name grouping; see [caveats](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/troubleshooting.md).
+Missing or generic numbered display names are shown as a dash/empty. The dashboard does not invent "Banker 01" or "Relationship 1" for real missing data. Exact IDs remain separate from labels and should be used for joins. Some older aggregation paths have legacy display-name grouping; see [caveats](../../readme/troubleshooting.md).
 
 ## Report dates and comparisons
 
@@ -365,7 +365,7 @@ Covenant associations can repeat facility balances. Deduplicate exposure using t
 - Past due means due date before report date. Coming due means today through report date plus three calendar months, clamped to the target month end. Later dated records are open.
 - Facility critical means at least 60 days past due. CA does not infer a critical authorization workflow. Source deferral/approval workflows are not invented.
 
-See the two [page guides](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/tabs/ca-expiration.md) and [Facility Maturity guide](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/tabs/facility-maturity.md) for presentation and test cases.
+See the two [page guides](../../readme/tabs/ca-expiration.md) and [Facility Maturity guide](../../readme/tabs/facility-maturity.md) for presentation and test cases.
 
 ## Adding a field safely
 
@@ -379,7 +379,7 @@ The dashboard is a presentation and calculation layer, not a replacement for ups
 
 The application uses closures, callback objects and browser events. Terms such as "mount," "before render" and "on close" describe application functions, not React APIs. A page factory receives a `ctx` object from `CreditHub.mount`, reads state through callbacks, returns render/lookup/reset functions and keeps its own widget settings in memory.
 
-Editable module names below refer to the **development archive**. Their code is embedded in the tracked [Portfolio logic bundle](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-portfolioPage.js) and the other dashboard logic bundles. Search those bundles for a namespace when inspecting a GitHub-only checkout.
+Editable module names below refer to the **development archive**. Their code is embedded in the tracked [Portfolio logic bundle](../../attachments/credit-portfolioPage.js) and the other dashboard logic bundles. Search those bundles for a namespace when inspecting a GitHub-only checkout.
 
 ## Data layer
 
@@ -487,7 +487,7 @@ If the widget is a summary table, bind each row/cell to its real cohort. If it i
 
 ## Native page configuration
 
-Each file in [pages](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/portfolio.html) is a content-only fragment for its own Confluence Data Center HTML macro. Keep one matching dashboard root/configuration per page. Do not concatenate several page bundles into one macro.
+Each file in [pages](../../pages/portfolio.html) is a content-only fragment for its own Confluence Data Center HTML macro. Keep one matching dashboard root/configuration per page. Do not concatenate several page bundles into one macro.
 
 The live CCM configuration has this shape:
 
@@ -558,7 +558,7 @@ The published landing assets are JPEG attachments: `lending-analytics-hero.jpg`,
 
 Host fonts are inherited. Check the Confluence space stylesheet and font attachment access if typography differs from local preview. The dashboard's own CSS cannot make an unavailable font file load successfully.
 
-A JSON 404 in the current Excel deployment indicates stale or mismatched logic/macros, or execution of a legacy path. Replace the matched application attachments and macros; do not create a dummy JSON file. A build mismatch message means the logic/renderer pair is from different builds. See [troubleshooting](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/troubleshooting.md).
+A JSON 404 in the current Excel deployment indicates stale or mismatched logic/macros, or execution of a legacy path. Replace the matched application attachments and macros; do not create a dummy JSON file. A build mismatch message means the logic/renderer pair is from different builds. See [troubleshooting](../../readme/troubleshooting.md).
 
 # 08. Procedure: refresh weekly Excel data
 
@@ -647,14 +647,14 @@ Regenerate the Data Guide and examples when changing columns, and update the per
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                                 |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `lendingAnalytics`                                                                                                                                                                    |
-| Native macro                               | [lendinganalytics.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/lendinganalytics.html)                                 |
-| Generated logic                            | [credit-lendinganalyticsPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-lendinganalyticsPage.js)         |
-| Generated renderer                         | [credit-lendinganalyticsHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-lendinganalyticsHTMLPage.js) |
-| Editable module(s), in development archive | `credit-landing.js`                                                                                                                                                                   |
-| Render/derivation entry                    | `CreditHub.mount(root)`                                                                                                                                                               |
+| Item                                       | Value                                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Configuration page key                     | `lendingAnalytics`                                                                         |
+| Native macro                               | [lendinganalytics.html](../../pages/lendinganalytics.html)                                 |
+| Generated logic                            | [credit-lendinganalyticsPage.js](../../attachments/credit-lendinganalyticsPage.js)         |
+| Generated renderer                         | [credit-lendinganalyticsHTMLPage.js](../../attachments/credit-lendinganalyticsHTMLPage.js) |
+| Editable module(s), in development archive | `credit-landing.js`                                                                        |
+| Render/derivation entry                    | `CreditHub.mount(root)`                                                                    |
 
 ## Excel dependencies
 
@@ -686,14 +686,14 @@ Open every dashboard link, collapse/expand the native sidebar, use the FAQ with 
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                   |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `portfolio`                                                                                                                                                             |
-| Native macro                               | [portfolio.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/portfolio.html)                                 |
-| Generated logic                            | [credit-portfolioPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-portfolioPage.js)         |
-| Generated renderer                         | [credit-portfolioHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-portfolioHTMLPage.js) |
-| Editable module(s), in development archive | `credit-pal.js`                                                                                                                                                         |
-| Render/derivation entry                    | `CreditPAL(ctx).overview(rows)`                                                                                                                                         |
+| Item                                       | Value                                                                        |
+| ------------------------------------------ | ---------------------------------------------------------------------------- |
+| Configuration page key                     | `portfolio`                                                                  |
+| Native macro                               | [portfolio.html](../../pages/portfolio.html)                                 |
+| Generated logic                            | [credit-portfolioPage.js](../../attachments/credit-portfolioPage.js)         |
+| Generated renderer                         | [credit-portfolioHTMLPage.js](../../attachments/credit-portfolioHTMLPage.js) |
+| Editable module(s), in development archive | `credit-pal.js`                                                              |
+| Render/derivation entry                    | `CreditPAL(ctx).overview(rows)`                                              |
 
 ## Excel dependencies
 
@@ -701,7 +701,7 @@ Facility_current.xlsb and Facility_previous.xlsb provide portfolio measures. Cov
 
 ## Purpose and source grain
 
-Portfolio combines facility exposures, prepared eligibility flags, monitoring priorities and consolidated history. Facility `Data` follows the LPTM-oriented schema. Domain monitoring records retain their own grain and report dates; do not sum their repeated facility amounts into Portfolio totals. See the [Facility dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/facility.md).
+Portfolio combines facility exposures, prepared eligibility flags, monitoring priorities and consolidated history. Facility `Data` follows the LPTM-oriented schema. Domain monitoring records retain their own grain and report dates; do not sum their repeated facility amounts into Portfolio totals. See the [Facility dictionary](../../readme/data/facility.md).
 
 ## Metrics and widgets
 
@@ -747,14 +747,14 @@ Reconcile each monetary KPI to the same filtered source rows. Check coverage uni
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `overview`                                                                                                                                                            |
-| Native macro                               | [overview.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/overview.html)                                 |
-| Generated logic                            | [credit-overviewPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-overviewPage.js)         |
-| Generated renderer                         | [credit-overviewHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-overviewHTMLPage.js) |
-| Editable module(s), in development archive | `credit-monitoring.js`                                                                                                                                                |
-| Render/derivation entry                    | `CreditMonitoring(ctx).main("overview", rows)`                                                                                                                        |
+| Item                                       | Value                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| Configuration page key                     | `overview`                                                                 |
+| Native macro                               | [overview.html](../../pages/overview.html)                                 |
+| Generated logic                            | [credit-overviewPage.js](../../attachments/credit-overviewPage.js)         |
+| Generated renderer                         | [credit-overviewHTMLPage.js](../../attachments/credit-overviewHTMLPage.js) |
+| Editable module(s), in development archive | `credit-monitoring.js`                                                     |
+| Render/derivation entry                    | `CreditMonitoring(ctx).main("overview", rows)`                             |
 
 ## Excel dependencies
 
@@ -798,14 +798,14 @@ Check action flags separately from lifecycle statuses, distinguish Critical from
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `workload`                                                                                                                                                            |
-| Native macro                               | [workload.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/workload.html)                                 |
-| Generated logic                            | [credit-workloadPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-workloadPage.js)         |
-| Generated renderer                         | [credit-workloadHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-workloadHTMLPage.js) |
-| Editable module(s), in development archive | `credit-monitoring.js`                                                                                                                                                |
-| Render/derivation entry                    | `CreditMonitoring(ctx).main("workload", rows)`                                                                                                                        |
+| Item                                       | Value                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| Configuration page key                     | `workload`                                                                 |
+| Native macro                               | [workload.html](../../pages/workload.html)                                 |
+| Generated logic                            | [credit-workloadPage.js](../../attachments/credit-workloadPage.js)         |
+| Generated renderer                         | [credit-workloadHTMLPage.js](../../attachments/credit-workloadHTMLPage.js) |
+| Editable module(s), in development archive | `credit-monitoring.js`                                                     |
+| Render/derivation entry                    | `CreditMonitoring(ctx).main("workload", rows)`                             |
 
 ## Excel dependencies
 
@@ -850,14 +850,14 @@ Use at least 12 underwriters, tied counts, duplicate names on different IDs and 
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `deepdive`                                                                                                                                                            |
-| Native macro                               | [deepdive.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/deepdive.html)                                 |
-| Generated logic                            | [credit-deepdivePage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-deepdivePage.js)         |
-| Generated renderer                         | [credit-deepdiveHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-deepdiveHTMLPage.js) |
-| Editable module(s), in development archive | `credit-pal.js`                                                                                                                                                       |
-| Render/derivation entry                    | `CreditPAL(ctx).deepdive(rows)`                                                                                                                                       |
+| Item                                       | Value                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| Configuration page key                     | `deepdive`                                                                 |
+| Native macro                               | [deepdive.html](../../pages/deepdive.html)                                 |
+| Generated logic                            | [credit-deepdivePage.js](../../attachments/credit-deepdivePage.js)         |
+| Generated renderer                         | [credit-deepdiveHTMLPage.js](../../attachments/credit-deepdiveHTMLPage.js) |
+| Editable module(s), in development archive | `credit-pal.js`                                                            |
+| Render/derivation entry                    | `CreditPAL(ctx).deepdive(rows)`                                            |
 
 ## Excel dependencies
 
@@ -897,14 +897,14 @@ Test selecting, clearing and filtering out a relationship; same-name different I
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                   |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `COVENANTS`                                                                                                                                                             |
-| Native macro                               | [covenants.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/covenants.html)                                 |
-| Generated logic                            | [credit-covenantsPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-covenantsPage.js)         |
-| Generated renderer                         | [credit-covenantsHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-covenantsHTMLPage.js) |
-| Editable module(s), in development archive | `credit-covenants.js`                                                                                                                                                   |
-| Render/derivation entry                    | `CreditCovenants(ctx).main(rows, activity)`                                                                                                                             |
+| Item                                       | Value                                                                        |
+| ------------------------------------------ | ---------------------------------------------------------------------------- |
+| Configuration page key                     | `COVENANTS`                                                                  |
+| Native macro                               | [covenants.html](../../pages/covenants.html)                                 |
+| Generated logic                            | [credit-covenantsPage.js](../../attachments/credit-covenantsPage.js)         |
+| Generated renderer                         | [credit-covenantsHTMLPage.js](../../attachments/credit-covenantsHTMLPage.js) |
+| Editable module(s), in development archive | `credit-covenants.js`                                                        |
+| Render/derivation entry                    | `CreditCovenants(ctx).main(rows, activity)`                                  |
 
 ## Excel dependencies
 
@@ -955,14 +955,14 @@ Test all five aging boundaries, missing age, source-band precedence, past/coming
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `activity`                                                                                                                                                            |
-| Native macro                               | [activity.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/activity.html)                                 |
-| Generated logic                            | [credit-activityPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-activityPage.js)         |
-| Generated renderer                         | [credit-activityHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-activityHTMLPage.js) |
-| Editable module(s), in development archive | `credit-monitoring.js`                                                                                                                                                |
-| Render/derivation entry                    | `CreditMonitoring(ctx).main("activity", rows)`                                                                                                                        |
+| Item                                       | Value                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| Configuration page key                     | `activity`                                                                 |
+| Native macro                               | [activity.html](../../pages/activity.html)                                 |
+| Generated logic                            | [credit-activityPage.js](../../attachments/credit-activityPage.js)         |
+| Generated renderer                         | [credit-activityHTMLPage.js](../../attachments/credit-activityHTMLPage.js) |
+| Editable module(s), in development archive | `credit-monitoring.js`                                                     |
+| Render/derivation entry                    | `CreditMonitoring(ctx).main("activity", rows)`                             |
 
 ## Excel dependencies
 
@@ -970,7 +970,7 @@ Activity_current.xlsx and Activity_previous.xlsx, Data sheets. Other domain file
 
 ## Event source and fields
 
-This feed comes from the Covenant activity reporting process, not Facility/LPTM. The leading field is `Maker_Date`, mapped to `event_date`; `Report_Date` is the snapshot reporting date. They answer different questions. `Event_ID`, Covenant_ID, Relationship_ID, Underwriter_ID, the source event/compliance field and Month preserve event identity and grouping. See the [Activity dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/activity.md), especially the compliance/event encoding.
+This feed comes from the Covenant activity reporting process, not Facility/LPTM. The leading field is `Maker_Date`, mapped to `event_date`; `Report_Date` is the snapshot reporting date. They answer different questions. `Event_ID`, Covenant_ID, Relationship_ID, Underwriter_ID, the source event/compliance field and Month preserve event identity and grouping. See the [Activity dictionary](../../readme/data/activity.md), especially the compliance/event encoding.
 
 Rows represent events. Repeated changes to one covenant can legitimately produce several events; do not deduplicate them by Covenant_ID or compare event totals to the outstanding Covenant backlog as if they were the same population.
 
@@ -1000,14 +1000,14 @@ Use more than ten IDs, duplicate names, missing IDs and tied counts. Test repeat
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                       |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `CCM`                                                                                                                                                       |
-| Native macro                               | [ccm.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/ccm.html)                                 |
-| Generated logic                            | [credit-ccmPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-ccmPage.js)         |
-| Generated renderer                         | [credit-ccmHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-ccmHTMLPage.js) |
-| Editable module(s), in development archive | `credit-monitoring.js`                                                                                                                                      |
-| Render/derivation entry                    | `CreditMonitoring(ctx).main("CCM", rows)`                                                                                                                   |
+| Item                                       | Value                                                            |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| Configuration page key                     | `CCM`                                                            |
+| Native macro                               | [ccm.html](../../pages/ccm.html)                                 |
+| Generated logic                            | [credit-ccmPage.js](../../attachments/credit-ccmPage.js)         |
+| Generated renderer                         | [credit-ccmHTMLPage.js](../../attachments/credit-ccmHTMLPage.js) |
+| Editable module(s), in development archive | `credit-monitoring.js`                                           |
+| Render/derivation entry                    | `CreditMonitoring(ctx).main("CCM", rows)`                        |
 
 ## Excel dependencies
 
@@ -1027,7 +1027,7 @@ CCM_current.xlsx and CCM_previous.xlsx only, both Data. This isolation includes 
 | Effective_Due_Date            | Mapped to `effective_due_date`; used by the approval calendar and displayed Approval due field |
 | CCM_Status                    | Separate CCM status dimension; not a replacement for Action_Required                           |
 
-The complete schema is in the [CCM dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/ccm.md). The common extension columns are required headers even when their values are blank.
+The complete schema is in the [CCM dictionary](../../readme/data/ccm.md). The common extension columns are required headers even when their values are blank.
 
 ## Metrics and widgets
 
@@ -1055,14 +1055,14 @@ Test each chart with Action_Required Yes/No/blank independently of CCM_Status; d
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                     |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `CA`                                                                                                                                                      |
-| Native macro                               | [ca.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/ca.html)                                 |
-| Generated logic                            | [credit-caPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-caPage.js)         |
-| Generated renderer                         | [credit-caHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-caHTMLPage.js) |
-| Editable module(s), in development archive | `credit-workbooks.js and credit-monitoring.js`                                                                                                            |
-| Render/derivation entry                    | `CreditWorkbooks.deriveFacility(rows, "CA") -> CreditMonitoring.main("CA", rows)`                                                                         |
+| Item                                       | Value                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------- |
+| Configuration page key                     | `CA`                                                                              |
+| Native macro                               | [ca.html](../../pages/ca.html)                                                    |
+| Generated logic                            | [credit-caPage.js](../../attachments/credit-caPage.js)                            |
+| Generated renderer                         | [credit-caHTMLPage.js](../../attachments/credit-caHTMLPage.js)                    |
+| Editable module(s), in development archive | `credit-workbooks.js and credit-monitoring.js`                                    |
+| Render/derivation entry                    | `CreditWorkbooks.deriveFacility(rows, "CA") -> CreditMonitoring.main("CA", rows)` |
 
 ## Excel dependencies
 
@@ -1084,7 +1084,7 @@ Upcoming CA expirations groups coming-due entities into remaining-day horizons (
 
 ## Fields and comparisons
 
-See the [Facility dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/facility.md), especially Report_Date, Relationship_ID, CA_ID, Management_Status, Region, CA_Review, CA_Expiration_Date, Underwriter_ID and Lead_Underwriter. Shared dimensions must be unambiguous in a derived group; conflicting assignment IDs clear the derived assignment.
+See the [Facility dictionary](../../readme/data/facility.md), especially Report_Date, Relationship_ID, CA_ID, Management_Status, Region, CA_Review, CA_Expiration_Date, Underwriter_ID and Lead_Underwriter. Shared dimensions must be unambiguous in a derived group; conflicting assignment IDs clear the derived assignment.
 
 Both current and previous CA populations are derived independently from their own Facility files. The comparison uses those source dates. Do not ask the producer to build a separate CA tab or copy the current derived result into previous data.
 
@@ -1100,14 +1100,14 @@ Verify several facilities under one CA, the same CA_ID under different relations
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `FACILITY`                                                                                                                                                            |
-| Native macro                               | [facility.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/facility.html)                                 |
-| Generated logic                            | [credit-facilityPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-facilityPage.js)         |
-| Generated renderer                         | [credit-facilityHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-facilityHTMLPage.js) |
-| Editable module(s), in development archive | `credit-workbooks.js and credit-monitoring.js`                                                                                                                        |
-| Render/derivation entry                    | `CreditWorkbooks.deriveFacility(rows, "FACILITY") -> CreditMonitoring.main("FACILITY", rows)`                                                                         |
+| Item                                       | Value                                                                                         |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Configuration page key                     | `FACILITY`                                                                                    |
+| Native macro                               | [facility.html](../../pages/facility.html)                                                    |
+| Generated logic                            | [credit-facilityPage.js](../../attachments/credit-facilityPage.js)                            |
+| Generated renderer                         | [credit-facilityHTMLPage.js](../../attachments/credit-facilityHTMLPage.js)                    |
+| Editable module(s), in development archive | `credit-workbooks.js and credit-monitoring.js`                                                |
+| Render/derivation entry                    | `CreditWorkbooks.deriveFacility(rows, "FACILITY") -> CreditMonitoring.main("FACILITY", rows)` |
 
 ## Excel dependencies
 
@@ -1127,7 +1127,7 @@ Product maturity pressure groups actions by product, distinguishing critical fro
 
 ## Fields and interactions
 
-Key columns are Report_Date, Relationship_ID, Facility_ID, Maturity_Date, Maturity_Basis, Underwriter_ID, Lead_Underwriter, Region and Product_Program. See the [Facility dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/facility.md). Supplied amounts remain facility snapshot data; the maturity chart counts derived obligations, not balances.
+Key columns are Report_Date, Relationship_ID, Facility_ID, Maturity_Date, Maturity_Basis, Underwriter_ID, Lead_Underwriter, Region and Product_Program. See the [Facility dictionary](../../readme/data/facility.md). Supplied amounts remain facility snapshot data; the maturity chart counts derived obligations, not balances.
 
 The source rows behind each derived item are retained privately. Shared chart definitions and table drills must preserve that lineage. Broad supporting analysis may load other domains later; it must not change the derived status by borrowing a different domain's report date.
 
@@ -1143,14 +1143,14 @@ Test demand maturity, 59/60/61 days past due, report-date equality, three-month 
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                   |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `INSURANCE`                                                                                                                                                             |
-| Native macro                               | [insurance.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/insurance.html)                                 |
-| Generated logic                            | [credit-insurancePage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-insurancePage.js)         |
-| Generated renderer                         | [credit-insuranceHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-insuranceHTMLPage.js) |
-| Editable module(s), in development archive | `credit-monitoring.js`                                                                                                                                                  |
-| Render/derivation entry                    | `CreditMonitoring(ctx).main("INSURANCE", rows)`                                                                                                                         |
+| Item                                       | Value                                                                        |
+| ------------------------------------------ | ---------------------------------------------------------------------------- |
+| Configuration page key                     | `INSURANCE`                                                                  |
+| Native macro                               | [insurance.html](../../pages/insurance.html)                                 |
+| Generated logic                            | [credit-insurancePage.js](../../attachments/credit-insurancePage.js)         |
+| Generated renderer                         | [credit-insuranceHTMLPage.js](../../attachments/credit-insuranceHTMLPage.js) |
+| Editable module(s), in development archive | `credit-monitoring.js`                                                       |
+| Render/derivation entry                    | `CreditMonitoring(ctx).main("INSURANCE", rows)`                              |
 
 ## Excel dependencies
 
@@ -1158,7 +1158,7 @@ Insurances_current.xlsx and Insurances_previous.xlsx, Data. Facility is not requ
 
 ## Domain fields and population
 
-Insurance is its own reporting feed. The [Insurance dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/insurance.md) lists its ordered columns. Action_Required controls the action population; Status distinguishes certificate/review workflow. Expired_Bucket and Deficiency_Bucket are supplied classifications. Underwriter_ID identifies the assigned specialist; Underwriter is the display label, shown as Specialist where appropriate.
+Insurance is its own reporting feed. The [Insurance dictionary](../../readme/data/insurance.md) lists its ordered columns. Action_Required controls the action population; Status distinguishes certificate/review workflow. Expired_Bucket and Deficiency_Bucket are supplied classifications. Underwriter_ID identifies the assigned specialist; Underwriter is the display label, shown as Specialist where appropriate.
 
 The dashboard accepts blank fields but does not infer a deficiency or assignment from missing data. Populated values still follow the contract. Due_Date and Effective_Due_Date are separate fields; supplying one does not automatically populate the other.
 
@@ -1188,14 +1188,14 @@ Test status counts versus action counts, bucket fallback precedence, all three b
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                                     |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `APPRAISALS`                                                                                                                                                              |
-| Native macro                               | [appraisals.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/appraisals.html)                                 |
-| Generated logic                            | [credit-appraisalsPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-appraisalsPage.js)         |
-| Generated renderer                         | [credit-appraisalsHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-appraisalsHTMLPage.js) |
-| Editable module(s), in development archive | `credit-monitoring.js`                                                                                                                                                    |
-| Render/derivation entry                    | `CreditMonitoring(ctx).main("APPRAISALS", rows)`                                                                                                                          |
+| Item                                       | Value                                                                          |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| Configuration page key                     | `APPRAISALS`                                                                   |
+| Native macro                               | [appraisals.html](../../pages/appraisals.html)                                 |
+| Generated logic                            | [credit-appraisalsPage.js](../../attachments/credit-appraisalsPage.js)         |
+| Generated renderer                         | [credit-appraisalsHTMLPage.js](../../attachments/credit-appraisalsHTMLPage.js) |
+| Editable module(s), in development archive | `credit-monitoring.js`                                                         |
+| Render/derivation entry                    | `CreditMonitoring(ctx).main("APPRAISALS", rows)`                               |
 
 ## Excel dependencies
 
@@ -1203,7 +1203,7 @@ Appraisals_current.xlsx and Appraisals_previous.xlsx, Data. Their report dates a
 
 ## Source and metrics
 
-Appraisals has its own schema, including Appraisal_Description, Appraisal_Remarks, status, due dates, Days_Past_Due and action/critical/coming-due flags. See the [Appraisals dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/appraisals.md). It is not an LPTM column-order derivative.
+Appraisals has its own schema, including Appraisal_Description, Appraisal_Remarks, status, due dates, Days_Past_Due and action/critical/coming-due flags. See the [Appraisals dictionary](../../readme/data/appraisals.md). It is not an LPTM column-order derivative.
 
 Headline cards count Action_Required=Yes, the critical subset, Coming_Due=Yes, and distinct nonempty underwriter IDs with actions. The dashboard does not infer those feed flags from the chart title. Age is based on supplied positive days past due for action rows; missing/nonpositive values are retained as unavailable aging.
 
@@ -1231,14 +1231,14 @@ Previous data comes from Appraisals_previous.xlsx, not consolidated history. Rep
 
 ## Entry points
 
-| Item                                       | Value                                                                                                                                                             |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Configuration page key                     | `trends`                                                                                                                                                          |
-| Native macro                               | [trends.html](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/pages/trends.html)                                 |
-| Generated logic                            | [credit-trendsPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-trendsPage.js)         |
-| Generated renderer                         | [credit-trendsHTMLPage.js](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/attachments/credit-trendsHTMLPage.js) |
-| Editable module(s), in development archive | `credit-pal.js`                                                                                                                                                   |
-| Render/derivation entry                    | `CreditPAL(ctx).trends(rows); embedded overview uses trendTable`                                                                                                  |
+| Item                                       | Value                                                                  |
+| ------------------------------------------ | ---------------------------------------------------------------------- |
+| Configuration page key                     | `trends`                                                               |
+| Native macro                               | [trends.html](../../pages/trends.html)                                 |
+| Generated logic                            | [credit-trendsPage.js](../../attachments/credit-trendsPage.js)         |
+| Generated renderer                         | [credit-trendsHTMLPage.js](../../attachments/credit-trendsHTMLPage.js) |
+| Editable module(s), in development archive | `credit-pal.js`                                                        |
+| Render/derivation entry                    | `CreditPAL(ctx).trends(rows); embedded overview uses trendTable`       |
 
 ## Excel dependencies
 
@@ -1248,7 +1248,7 @@ Portfolio_Aggregated_History.xlsx, Data, is the only analytical source for Trend
 
 Trends is normally shown inside Portfolio as Trend Analysis by Region & Product. `trends.html` and its generated pair remain compatibility artifacts, while `CREDIT_PAGE_IDS.trends` points to the Portfolio page ID. Do not create a new Sources or extra native Trends dashboard without an explicit navigation change.
 
-The [history dictionary](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/history.md) defines disjoint rows by Report_Date + Region + Product_Program + Product_Sub_Program + Committed_Uncommitted + PSE_Non_PSE. Store consolidated exposure/count measures, not individual facilities or underwriter snapshots. Duplicate known grains are rejected. Compatibility identity/owner fields must remain blank, and Comparison_Ready cannot be Yes.
+The [history dictionary](../../readme/data/history.md) defines disjoint rows by Report_Date + Region + Product_Program + Product_Sub_Program + Committed_Uncommitted + PSE_Non_PSE. Store consolidated exposure/count measures, not individual facilities or underwriter snapshots. Duplicate known grains are rejected. Compatibility identity/owner fields must remain blank, and Comparison_Ready cannot be Yes.
 
 ## Table calculations
 
@@ -1386,4 +1386,4 @@ Update the editable Markdown and PDF together when runtime behavior, field mappi
 
 ## Workbook dictionary links
 
-[Facility / Portfolio](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/facility.md); [Covenants](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/covenants.md); [Covenant Activity](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/activity.md); [CCM](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/ccm.md); [Insurances](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/insurance.md); [Appraisals](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/appraisals.md); [Portfolio aggregate history](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/history.md); [Optional Covenant history](https://github.com/bobirrahmatov/lending-analytics/blob/f54d477d412b85740dd01fbe974ddf928045b46b/readme/data/covenant_history.md)
+[Facility / Portfolio](../../readme/data/facility.md); [Covenants](../../readme/data/covenants.md); [Covenant Activity](../../readme/data/activity.md); [CCM](../../readme/data/ccm.md); [Insurances](../../readme/data/insurance.md); [Appraisals](../../readme/data/appraisals.md); [Portfolio aggregate history](../../readme/data/history.md); [Optional Covenant history](../../readme/data/covenant_history.md)
