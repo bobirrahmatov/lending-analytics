@@ -44,7 +44,7 @@ Node >=22 and Python 3 are required; the project handoff specifies Python 3.10+.
 
 ## Formatting
 
-`tools/format_delivery.mjs` formats application delivery JavaScript with Prettier 3.6.2, Babel parser, single quotes and a print width of 100. It runs from the build. Vendor distributions retain their upstream formatting and notices.
+`tools/format_delivery.mjs` formats application delivery JavaScript with Prettier 3.6.2, Babel parser, single quotes and a print width of 100. It runs from the build. Vendor distributions retain their upstream formatting.
 
 For an edited source module or these documents, use the local installed Prettier explicitly:
 

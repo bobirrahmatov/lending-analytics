@@ -35,7 +35,7 @@ Landing uses a smaller bundle and does not load financial workbooks. Dashboard p
 | jsdom                                      | 26.1.0                                                   | DOM-based regression tests                                                | Local devDependency                                                                |
 | Prettier                                   | 3.6.2                                                    | Format generated application JavaScript                                   | Local devDependency                                                                |
 
-Vendor JavaScript is uploaded as a local Confluence attachment; the published macros do not depend on a public CDN. Icons, custom dropdowns, overlays and tables are application helpers, not separate UI libraries. Preserve [third-party notices](../attachments/THIRD_PARTY_NOTICES.txt) and [SheetJS license](../attachments/SheetJS-LICENSE.txt). Bundling a library does not establish an organization's license entitlement.
+Vendor JavaScript is uploaded as a local Confluence attachment; the published macros do not depend on a public CDN. Icons, custom dropdowns, overlays and tables are application helpers, not separate UI libraries.
 
 ## Published files versus editable files
 
